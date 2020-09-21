@@ -65,7 +65,7 @@ It doesn't matter how big or small your contributions are.
       *   So, for example, our workflow is triggered when one of two events occur, a push or when a pull request is opened. 
       *   we can also filter for specific branches, tags, or even paths. In our workflow, we have defined that this workflow is triggered when a push occurs, but only on the master branch. And similar to this, this workflow is also triggered when a pull request is opened, but again, only on the master branch. So any pushes to a branch that is not master won't trigger this workflow.
   
-_insert slide here_
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/GitHubCiActions.png)
 
 * This example will be triggered when a push event occurs on the master branch, but only for commits that are pushed to the v1 tag and also only files that are in the test directory. 
 
@@ -81,7 +81,14 @@ _insert slide here_
 ### Runner
 * Under this job, we have what is called a runner. A runner is any machine with the GitHub Actions Runner application installed, and you can run these workflows on GitHub‑hosted runners or self‑hosted runners. Jobs can run directly on a machine or in a Docker container, and these runners are specified for each job in our workflow by using runs: on and then the runner type or workflow label. 
 * In our workflow, our defined runner type is ubuntu‑latest. This is a GitHub‑hosted runner. If you use a GitHub‑hosted runner, each job runs in a fresh instance of a virtual environment that is specified by what GitHub‑hosted runner type you defined. 
-_insert slide here_ slide 11 chapter 2
+| Virtual Environment | YAML workflow label |
+| ------------- | ------------- |
+| Windows Server 2019  | windows-latest or windows-2019  |
+| Ubuntu 18.04  | ubuntu-latest or Ubuntu-18.04  |
+| Ubuntu 16.04  | ubuntu=16.04  |
+| macOS Catalina 10.15  | macos-latest or macos-10.15  |
+
+
 
 * Currently, these are the available GitHub‑hosted runner types. 
   * If we want to run our job on the latest Ubuntu virtual environment, 
