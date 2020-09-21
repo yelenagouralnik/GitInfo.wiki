@@ -25,7 +25,7 @@ It doesn't matter how big or small your contributions are.
 <p> When we want to make changes to our code in our Git repository, we branch off of master or the production branch so that we have a parallel environment to make our changes without affecting the code that is live and deployed into production.</p>
 
 ### Adding github actions to your existing GitHub Flor or Gitflow
-_insert slide here_
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/GitHubCi.png)
 
 * Looking at your supercharged GitHub flow, where would GitHub Actions take place? 
 
