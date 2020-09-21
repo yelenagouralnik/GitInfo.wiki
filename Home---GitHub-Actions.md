@@ -81,19 +81,13 @@ It doesn't matter how big or small your contributions are.
 ### Runner
 * Under this job, we have what is called a runner. A runner is any machine with the GitHub Actions Runner application installed, and you can run these workflows on GitHub‑hosted runners or self‑hosted runners. Jobs can run directly on a machine or in a Docker container, and these runners are specified for each job in our workflow by using runs: on and then the runner type or workflow label. 
 * In our workflow, our defined runner type is ubuntu‑latest. This is a GitHub‑hosted runner. If you use a GitHub‑hosted runner, each job runs in a fresh instance of a virtual environment that is specified by what GitHub‑hosted runner type you defined. 
-| Virtual Environment | YAML workflow label |
-| ------------- | ------------- |
-| Windows Server 2019  | windows-latest or windows-2019  |
-| Ubuntu 18.04  | ubuntu-latest or Ubuntu-18.04  |
-| Ubuntu 16.04  | ubuntu=16.04  |
-| macOS Catalina 10.15  | macos-latest or macos-10.15  |
-
-
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/GitHubHostedRunners.png)
 
 * Currently, these are the available GitHub‑hosted runner types. 
   * If we want to run our job on the latest Ubuntu virtual environment, 
   * Workflow label can be specified. Or we can also specify the specific version that we want, such as Ubuntu 18.04.
   *  When it comes to self‑hosted runners, self‑hosted runners offer more control of hardware, operating system, and software tools than what a GitHub‑ hosted runner can provide. 
+
 _insert slide here_ slide 12 chapter 2
   *  With self‑hosted runners, you can choose to create a custom hardware configuration with more processing power or memory to run larger jobs, 
   *  install software available on your local network, and 
