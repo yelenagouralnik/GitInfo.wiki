@@ -181,7 +181,7 @@ cHAPTER 2 SLIDE 20
   *  For some quick context, cron syntax has five fields separated by a space and each field representing a unit of time,
 cHAPTER 2 SLIDE 21
   *  starting from left to right with minute, hour, day of the month, month, and then day of the week, and you can use operators in any of these five fields. 
-### External Events
+### Extenral Events
 cHAPTER 2 SLIDE 22
   *  Our third type of event are these external events. By using external events, you can use the GitHub API to trigger a webhook event called repository_dispatch when you want to trigger a workflow for activities that happens outside of GitHub.
      *   We won't be going into a lot of detail with this type of event. 
@@ -292,3 +292,146 @@ cHAPTER 3 SLIDE 2
        *  You can set this up to show different workflow structures with some example workflows based on a matrix or one with dependencies. 
        *  as you build out your workflow file on the left, you have a visual representation of your workflow on the right. 
   
+  
+## Get Started with the Project Repository
+1. Clone following repo [github.com/a‑a‑ron/github‑actions‑course‑template](https://github.com/a-a-ron/github-actions-course-template)].
+   - This is the template repository that we'll be using to dive more into GitHub Actions. 
+   - This template repository will give us a good starting point on a project so we don't have to spend the time creating a project to work off of, which will allow us to focus on working with GitHub actions. 
+3. `cd` into our newly created GitHub repository. 
+4.  run the Git command `git branch ‑a`. 
+    1.  This will give us a list of all branches for this repository. 
+   
+5.  Change this so this repository will be pointing to a Git repository on your GitHub user account. 
+       1.  check out to each branch locally:
+           1.  `git checkout add-jest`
+           2.  `git checkout team-workflow`
+           3. `git checkout master`
+6.  We can now run `git branch ‑a`
+    1.  We now have these two remote branches as also local branches. 
+2.  We can see our remotes by running the Git command `git remote ‑v`. 
+   
+3.  Create a new GitHub repository that we can push the local copy to. Github‑actions‑course‑template. 
+    1.  Enter Description
+    2.  Add a new remote to the git repository using command line:
+        1.  `git remote set-url origin https://github.com/yelenagouralnik/github-actions-course-templates.git`
+        2.   One thing we can do with Git when it comes to remotes is that we can reset a URL of an existing remote instead of removing it and resetting it or just adding a different remote. 
+        3.   This will set the previous origin remote to our newly created GitHub repository. 
+    4.  So now we can run the Git command git `push ‑u origin master`. 
+        1.  there is still only one branch showing on your GitHub remote repository. 
+          we only pushed the master branch to our remote origin. We can push other branches when needed
+
+
+# Adding a Template Workflow file to your new project
+cHAPTER3 Slide 3
+* CI can help you stick to your team's quality standards by running tests and then reporting the results on GitHub.
+* CI tools run builds and tests that are triggered by commits pushed to your project on GitHub. 
+* ci will post back to GitHub in the pull request, so it's easy for you and other contributors to see the status of your CI checks. 
+cHAPTER3 Slide 3
+> With GitHub Actions, we have the ability to run integration, continuous deployment, and real‑time streaming logs built right into your GitHub repository. 
+
+# Find the bug
+We'll use the practice of continuous integration or CI to set up some automated testing to make it easier to discover, diagnose, and then minimize future situations where errors can be merged into our project. 
+
+### Introduce CI to this repository using GitHub Actions 
+
+* This code base is written in Node.js, so we'll want to use a template Node.js workflow instead of the basic default template workflow that we used earlier. 
+* navigating to the Actions tab and then searching for the Node.js workflow file. 
+* choose the template Node.js workflow option by selecting the Set up this workflow button in the template workflow card. 
+* commit this workflow file to a new branch using default name
+
+* Create a pull requested with CI title
+  * This pull request will add this workflow to the repo
+*  Navigate to the pull request to see CI run 
+   *  We have the `on` field, which tells GitHub Actions *when to run*
+   *  Jobs Block defines the core components of an action's workflow. 
+      *  Workflows are made of jobs, 
+      *  template workflow defines a single job with the identifier named build. 
+      *  `runs‑on`, and every job needs a specific host machine on which to run. 
+      *  A `strategy` creates a build matrix for our jobs, variations of an environment to run each job in using this matrix strategy. 
+      *  `step` represents one effect of an automation. A step could be defined as an action or another unit, like printing something to the console. 
+      *  An action is a piece of automation written in a way that is compatible with workflows. 
+         *  Actions can be written by GitHub, by the open source community, or you can write them yourself. 
+         *  In this workflow, we'll be using two actions officially written and supported by GitHub:
+            *   action/checkout@v2 and action/setup‑node@v1. 
+                *  The `checkout@v2` action is used to ensure our virtual machine has a copy of our code base. 
+                *  The checked out code will then be used to run tests against it. 
+             * The `setup.node@v1` is used to set up proper versions of Node.js since we'll be performing testing against multiple versions with our matrix strategy. 
+             * Workflow can also execute commands, just as you would if you had direct access to the virtual machine. 
+               * In the portion of the template workflow, we run some common commands relevant to Node.js projects, like npm install or npm ci to install dependencies and npm run build and npm test to run the chosen tested framework. 
+           * The CI will fail, but to demonstrate a point
+
+
+### Add and Fix Tests for CI
+
+* Source of the error is the npm test command. 
+ * The npm test command is looking for a testing framework to run its tests. 
+ * Our workflow is looking for a testing library called jest. 
+	 * Jest requires unit tests in a directory named test. 
+
+* Now you may be wondering where this information is defined since we didn't mention any of this in our workflow file. 
+  * Searching package.json file in the root of this repository, we see that the npx standard and npx jest with the standard environment of jet and the jest dev dependency. 
+
+* To fix our CI builds, we need to add some JavaScript testing with jest.
+* To demonstrate:
+  * navigate back to command prompt
+	- `git checkout add-jest`
+  * push up one of those two branches to this remote GitHub repository
+	- `git push`
+  * merge it into our existing branch. 
+  
+  * We now have some new changes on this branch that we want to incorporate into our existing patch‑1 branch
+  *  Create pull request, ame this pull request "Add jest tests"
+  *  add body message "Adding some JavaScript testing to our project".
+  *  Now we want to make sure that we change the base branch from master to our branch, which is our username‑patch‑1 branch. 
+  * Create another pull request to merge into master We now have one pull request based off of a branch that is its own pull request that is based off of the master branch. 
+  
+  > We are not going to see any CI checks or workflow logs on this new pull request
+     
+  * We have added the workflow file in our username‑patch‑1 branch
+  * We are requesting to merge this add‑jest branch into the patch-1 branch, but we don't have any of those changes yet on this branch. 
+  > This is the power of working in branches. 
+  * Our Ci build will fail because one of the tests is wrong
+  * let's navigate to the Files changed tab at the top and scroll down to the game.js file in our source folder. 
+    *Here we see that "Bananas"for p2 value. 
+  * Edit this file by clicking the three dots in the top‑right corner of the file, 
+    * select Edit file, and change Bananas to p2. 
+* Commit this change to our branch. 
+  * navigating back to the pull request conversation tab, we can scroll down to the CI checks and watch them run again. 
+
+### Customize the Workflow File with Multiple Target Environments
+In most real‑world projects, teams will have custom development workflows that go beyond what our template has so far. Some of these common features include 
+cHAPTER3 Slide 5
+> We can use GitHub Actions to support following worklow and help automate features into our development process:
+
+* testing against multiple targets 
+  * e.g. supported operating systems, different versions of Java or node 
+* a dedicated test job so that we can separate out build from test details, 
+* access to our build artifacts so that we can deploy them to a target environment, 
+* branch protections so that the master branch can't be deleted or inadvertently broken, 
+* required reviews so that any pull requests are double‑checked by teammates and given the okay before being merged into master, and 
+* obvious approvals
+
+### Example Exercise
+* In GitHub repo
+  * Navigate back to the Code  
+  * Navigate to our workflow file under the .github/workflows folder 
+  * Select the node.js.yml file 
+    *  click on the pencil icon at the top right of this file. 
+    *  Edit the target Node versions and are matrix strategy to only versions 10.x and 12.x.
+       *  `node-version: [10.x, 12.x]`
+    *  Commit this change by clicking on the green Start commit button
+    *  Create a new branch, using the defulat name
+    * Ttitle:  Improve CI  body message: Update target Node versions to 10.x and 12.x. 
+    * create this pull request. 
+* For this project, let's say we want to target a Windows environment for testing. 
+  * Let's click on the Files changed tab of our pull request
+  * Click on the three dots in the top‑right corner of the file and click on Edit file.
+  * Add Windows to the matrix build configuration:
+    * `os: [ubuntu-latest, windows-2016]`
+    * This will now run our tests on ubuntu‑latest, as well as windows‑2016, and with the Node versions of 10.x and 12.x. 
+  * commit these changes to this branch. 
+  *  we now have four builds running. Instead of just ubuntu‑latest, we are now running our CI builds on windows‑2016 as well. We are now testing against multiple target environments, which checks off the first item in our custom list of common features. 
+
+## Run Multiple Jobs 
+
+
