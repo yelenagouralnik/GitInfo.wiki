@@ -87,14 +87,14 @@ It doesn't matter how big or small your contributions are.
   * If we want to run our job on the latest Ubuntu virtual environment, 
   * Workflow label can be specified. Or we can also specify the specific version that we want, such as Ubuntu 18.04.
   *  When it comes to self‑hosted runners, self‑hosted runners offer more control of hardware, operating system, and software tools than what a GitHub‑ hosted runner can provide. 
-
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide1XSelfHostedRunners.png)
 _insert slide here_ slide 12 chapter 2
   *  With self‑hosted runners, you can choose to create a custom hardware configuration with more processing power or memory to run larger jobs, 
   *  install software available on your local network, and 
   *  choose an operating system not offered by GitHub‑hosted runners. 
   *  Self‑hosted runners could be physical, virtual, in a container, on premise, or even in the cloud, and this list of operating systems are currently supported for this self‑hosted runner application. 
   
-  _insert slide here_ slide 1x chapter 2
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide2_GitHubHosterRunner.png)
   *  All self‑hosted runners get this self‑hosted label, and each self‑hosted runner has labels for its operating system and system architecture. 
 *  Let's now go back to our workflow file. 
 ### Steps for Jobs
@@ -134,9 +134,9 @@ _insert slide here_ slide 12 chapter 2
      3.  Since our commit to add the workflow file is the latest commit on this repository for the branch we are checking against, which is master, our commit is the one being used as the latest reference point. 
    
 ## Action Events and the GitHub API
-Chapter 2 Slide 14
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide14ActionEvents.png)
 * So let's go into a little more detail events, where we can find more information to customize our workflows based on the actions and commands that we want to run. 
-Chapter 2 Slide 15
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide15.png)
 * We can configure our workflows to run when:
   *  specific activity on GitHub happens
      *  commits 
@@ -145,9 +145,11 @@ Chapter 2 Slide 15
   click
      *  scheduled events 
      *  outside events using GitHub API to trigger a webhook event called repository_dispatch.
-cHAPTER 2 SLIDE 16
-        *  Our first mentioned event, these GitHub events, are repository webhooks to specify which events triggered the associated webhook that the workflow would then listen for.
-        *  
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide16.png)
+
+     *  Our first mentioned event, these GitHub events, are repository webhooks to specify which events triggered the associated webhook that the workflow would then listen for.
+     *  
 ## Listening for events
 * From our workflow file, we saw that these events are defined with `on:` at the top of the file and then the event or events that we want to listen for.  
 
