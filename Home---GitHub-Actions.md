@@ -159,33 +159,31 @@ _insert slide here_ slide 12 chapter 2
 In these situations, you can specify which activity type for that event will trigger the workflow run, which will give you more granular control over exactly how and when you want your workflow to be triggered from an event. 
 
 ## List of github events
-cHAPTER 2 SLIDE 17
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide17.png)
 
 * For a pull request event, the activity types that you can key off of are: look at slide 16
 * By default, all of these activity types will trigger the workflow run if we just have pull_request as our event that is being listened for. 
-* 
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide18.png)
 * However, we can limit our workflow runs to specific activity types for this event. 
-cHAPTER 2 SLIDE 19
 * So, for example, if we only wanted our workflow run to initiate when the activity type is of assigned and unassigned, then we could use the types keyword under our event and then only include the activity types that we want to listen for. 
-cHAPTER 2 SLIDE 19
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide19.png)
 * Another example could be for an issue_comment event, which has the activity types of created, edited, and deleted. 
 * If we only wanted created and deleted, we could have our event types as just created and deleted. 
 ### Rest API Reference
 * Now as you can imagine, pretty much every GitHub activity is associated with a GitHub event that we can listen for or trigger our workflow runs. And navigating to GitHub's REST API version 3 developer documentation will give you the list of all available event types and payloads that you can listen for. And scrolling down to a random event, let's pick the issues event, which will give us a list of activity times for the issue event that will be triggered for an issue. And the same pattern follows all other event types. 
 ### Schedule a workflow
-cHAPTER 2 SLIDE 19
 * The second type of events that we mentioned were scheduled events. 
 * You can schedule a workflow to run at a specific UTC time using cron syntax. 
 * Your workflow runs are triggered by using a schedule. 
   * Scheduled workflows run on the latest commit on the default or base branch. 
     * And the shortest interval that you can run scheduled workflows is once every 5 minutes. 
     * So, as an example, if we wanted to trigger our workflow every 15 minutes, we would add the keyword schedule as our event and then specify the schedule using cron syntax identified with cron and then our schedule.
-cHAPTER 2 SLIDE 20
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide20.png)
   *  For some quick context, cron syntax has five fields separated by a space and each field representing a unit of time,
-cHAPTER 2 SLIDE 21
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide21.png)
   *  starting from left to right with minute, hour, day of the month, month, and then day of the week, and you can use operators in any of these five fields. 
 ### Extenral Events
-cHAPTER 2 SLIDE 22
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide22.png)
   *  Our third type of event are these external events. By using external events, you can use the GitHub API to trigger a webhook event called repository_dispatch when you want to trigger a workflow for activities that happens outside of GitHub.
      *   We won't be going into a lot of detail with this type of event. 
      *   But to cover the basics, to trigger the custom repository_dispatch webbook event, you need to send a post request to a GitHub API endpoint and then provide an event type name to describe the activity type that you want.
@@ -194,7 +192,7 @@ cHAPTER 2 SLIDE 22
 
 ## Understanding the Role of Repository Secrets
 ### Environment Variables and Secrets
-cHAPTER 2 SLIDE 23
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide23.png)
      *     But from here, let's move on to the topic of understanding environment variables and encrypted secrets.
 
 * When it comes to authentication, you can use encrypted
@@ -209,7 +207,7 @@ cHAPTER 2 SLIDE 23
 
 * To provide an action with a secret as an input or environment variable, you can use the *secrets context*, 
  which will access your stored secrets, and then you can pass the name of this secret you want to use. 
-cHAPTER 2 SLIDE 24
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide24.png)
 * You can set these secrets as an input, as shown here by using `with:`, and then giving it a name for the workflow file. 
 * One secret that is automatically generated to use in our workflow is called a GitHub token. 
   * where does this token come from? 
