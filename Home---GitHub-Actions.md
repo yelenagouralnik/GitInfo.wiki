@@ -182,7 +182,7 @@ In these situations, you can specify which activity type for that event will tri
   *  For some quick context, cron syntax has five fields separated by a space and each field representing a unit of time,
 ![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide21.png)
   *  starting from left to right with minute, hour, day of the month, month, and then day of the week, and you can use operators in any of these five fields. 
-### Extenral Events
+### External Events
 ![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide22.png)
   *  Our third type of event are these external events. By using external events, you can use the GitHub API to trigger a webhook event called repository_dispatch when you want to trigger a workflow for activities that happens outside of GitHub.
      *   We won't be going into a lot of detail with this type of event. 
@@ -212,7 +212,7 @@ In these situations, you can specify which activity type for that event will tri
 * One secret that is automatically generated to use in our workflow is called a GitHub token. 
   * where does this token come from? 
     * When you enable GitHub Actions, GitHub installs a GitHub app on your repository. The GitHub token secret is a 
-cHAPTER 2 SLIDE 25
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide25.png)
   * GitHub app installation access token that you can use to authenticate on behalf of the GitHub app installed on your repository. The token's permissions are limited to the repository that contains your workflow. So just like any other secret, to use the GITHUB_TOKEN secret, you need to reference it in your workflow file. 
     * You need to pass this token as an input to an action that requires it or to make authenticated GitHub API calls. 
     * For example, the labeler action, as shown below, is a pull request labeler that triages pull requests based on the paths that are modified in that pull request. 
@@ -220,21 +220,26 @@ cHAPTER 2 SLIDE 25
       * The action requires the GITHUB_TOKEN as a value of the repo‑token input parameter. 
   
   ### API calls
-  cHAPTER 2 SLIDE 26
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide26.png)
   * The other example we mentioned was to use this token for making API calls instead of being used as an input for an action. 
   * This next example is a workflow that will create an issue on a commit when a push is initiated to a repository.  
 
 
 ## GitHub Actions: Core Concepts Overview
-  cHAPTER 2 SLIDE 27
-To make sure that we have a clear overview of what we're working with and a little of what's to come. 
-  cHAPTER 2 SLIDE 28
-Actions are the reusable units of code not to be confused with GitHub Actions, which, again, is that name of the overall process. These actions are the individual tasks that you combine as steps to create a job in your workflow file.
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide43.png)
+
+<p>To make sure that we have a clear overview of what we're working with and a little of what's to come. </p>
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide26.png)
+
+Actions are the reusable units of code not to be confused with GitHub Actions, which, again, is that name of the overall process.
+ These actions are the individual tasks that you combine as steps to create a job in your workflow file.
 We have been looking at pre-built actions only, but you can create your own. 
 to use an action in a workflow run, you must include it as a step. 
 
 ### Artifacts
-cHAPTER 2 SLIDE 28-29
+
 Artifacts are the files created when you build and test your code. 
 These could be binary, package, or log files. 
 
