@@ -277,14 +277,19 @@ These could be binary, package, or log files.
    * A step is a set of tasks that can be executed by a job. 
      * Steps can run commands or actions. 
   ### Workflow File
-      cHAPTER 2 SLIDE 40
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide40.png)
+
  * The workflow file, which is the YAML file that defines our workflow configuration with at *least one* job. 
  * This file lives in the *root* of your GitHub repository in the `.github/workflows` directory. 
   ### Workflow Run
-    cHAPTER 2 SLIDE 42
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide42.png)
+
  * And lastly, well, there's a little bit more than this, but this will be good for now, is the workflow run. This is the instance of your workflow that runs when the pre‑configured event occurs. You can see the jobs, actions, logs, and statuses of each workflow run in the actions log on GitHub's Actions page.
 
 * clone this repository https://github.com/a-a-ron?tab=repositories
+
 ## GitHub Hero
 cHAPTER 3 SLIDE 2
  
