@@ -231,12 +231,11 @@ In these situations, you can specify which activity type for that event will tri
 
 <p>To make sure that we have a clear overview of what we're working with and a little of what's to come. </p>
 
-![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide26.png)
-
-Actions are the reusable units of code not to be confused with GitHub Actions, which, again, is that name of the overall process.
- These actions are the individual tasks that you combine as steps to create a job in your workflow file.
-We have been looking at pre-built actions only, but you can create your own. 
-to use an action in a workflow run, you must include it as a step. 
+Actions are the reusable units of code.
+> Not to be confused with GitHub Actions, which, again, is that name of the overall process.
+ 
+<p>These actions are the individual tasks that you combine as steps to create a job in your workflow file.
+To use an action in a workflow run, you must include it as a step. </p>
 
 ### Artifacts
 
