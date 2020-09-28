@@ -243,13 +243,16 @@ Artifacts are the files created when you build and test your code.
 These could be binary, package, or log files. 
 
 ### Continuous Integration
-cHAPTER 2 SLIDE 32
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide32.png)
 
 * With GitHub Actions, we can create custom CI workflows that automate building and testing of our code, 
 * Can view the status of our code changes and detailed logs for each action in our workflow. 
 
 ### Continuous Deployment
-cHAPTER 2 SLIDE 34
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide34.png)
+
 * Continuous deployment builds upon continuous integration. 
   * When new code is committed and passes any CI tests, the code can be automatically deployed to a production environment. 
   * With GitHub Actions, we can create custom CD workflows to automatically deploy our code to any cloud self‑hosted service or platform for our repository.
@@ -258,7 +261,7 @@ cHAPTER 2 SLIDE 34
     *  You can provide a single event, an array of events, or an array of event activity types. 
     *  You can use cron jobs to schedule a workflow run based on a schedule instead of an event. 
 ### Runners 
-cHAPTER 2 SLIDE 36
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide36.png)
  * Next, we have runners. This tells our workflow run where the virtual environment will be. These are any machines with the GitHub Actions Runner application installed. 
  * For GitHub‑hosted runners, GitHub hosts Linux, Windows, and macOS runners that run in a fresh instance of a virtual machine that includes commonly used preinstalled software. 
    * GitHub performs all upgrades and maintenance of GitHub‑hosted runners so you cannot customize the hardware configuration. 
@@ -268,7 +271,7 @@ cHAPTER 2 SLIDE 36
    * Self‑hosted runners are the machines where you manage and maintain the runner application. 
    * Self‑hosted runners offer more control of hardware, operating system, and software tools than what GitHub‑hosted runners provide, but there's more setup than a pre‑configured, no‑hassle GitHub runner, which is what we'll only be using in this course. 
   ### workflow job
-  cHAPTER 2 SLIDE 38
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide38.png)
    * A job consists of one or more steps, and each step in a job executes on the same runner, which allows for information sharing. 
    * Jobs can run independently or sequentially. 
    * A step is a set of tasks that can be executed by a job. 
