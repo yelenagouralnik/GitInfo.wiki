@@ -291,7 +291,7 @@ These could be binary, package, or log files.
 * clone this repository https://github.com/a-a-ron?tab=repositories
 
 ## GitHub Hero
-cHAPTER 3 SLIDE 2
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter2Slide43.png)
  
  * For a quick summary, we learned about the roles of actions, artifacts, CI and CD, events, runners, jobs and steps, the workflow file as a whole, and what a workflow run is inside of that workflow file. 
   
@@ -335,11 +335,15 @@ cHAPTER 3 SLIDE 2
 
 
 # Adding a Template Workflow file to your new project
-cHAPTER3 Slide 3
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter3Slide.png)
+
 * CI can help you stick to your team's quality standards by running tests and then reporting the results on GitHub.
 * CI tools run builds and tests that are triggered by commits pushed to your project on GitHub. 
 * ci will post back to GitHub in the pull request, so it's easy for you and other contributors to see the status of your CI checks. 
-cHAPTER3 Slide 3
+
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter3Slide3.png)
+
 > With GitHub Actions, we have the ability to run integration, continuous deployment, and real‑time streaming logs built right into your GitHub repository. 
 
 # Find the bug
@@ -413,8 +417,8 @@ We'll use the practice of continuous integration or CI to set up some automated 
 
 ### Customize the Workflow File with Multiple Target Environments
 In most real‑world projects, teams will have custom development workflows that go beyond what our template has so far. Some of these common features include 
-cHAPTER3 Slide 5
-> We can use GitHub Actions to support following worklow and help automate features into our development process:
+![](https://github.com/yelenagouralnik/GitInfo/blob/master/img/Chapter3Slide5.png)
+> We can use GitHub Actions to support following workflow and help automate features into our development process:
 
 * testing against multiple targets 
   * e.g. supported operating systems, different versions of Java or node 
