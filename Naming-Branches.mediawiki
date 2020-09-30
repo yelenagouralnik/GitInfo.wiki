@@ -1,0 +1,14 @@
+## Agenda
+### Addressing questions from previous session
+### Branch restrictions
+### Workflow start from an issue
+### Feature Branch 
+--
+
+### Questions asked in previous session
+1. How do we enforce naming branches and tags
+- The answer to that is github workflow, using actions
+- At the root of our repository directory, we will have a .github directory where
+  github host knows there is enough metadata to execute commands
+- In order to enforce some branching rules, we must add an action from  marketplace. 
+[https://github.com/yelenagouralnik/GitInfo/tree/master/.github](https://github.com/yelenagouralnik/GitInfo/tree/master/.github)
