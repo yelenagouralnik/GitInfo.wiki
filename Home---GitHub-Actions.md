@@ -10,6 +10,7 @@
 * Familiarity with git commands
 * General knowledge of how GitHub works
 * You already know how a GitHub action functions
+
 > Chapter 2 Slide 3
 
 * **Important:** If you're collaborating or contributing to any software project in **any way**, you're part of the workflow. 
@@ -19,7 +20,9 @@ It doesn't matter how big or small your contributions are.
 * This demo is an example of how to use a github action to enforce end-to-end testing right away. 
 
 > Chapter 2 Slide 5
+
 GitHub actions helps us take a simple approach and design a workflow that meets our needs, while adding the collaboration‑rich features of GitHub to foster a parallel developer environment and create a better software delivery experience that is built all around GitHub Actions.
+
 > Chapter 2 Slide 6
 
 ### GitHub
